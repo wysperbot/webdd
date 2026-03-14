@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的刀盾 - What The Dog Doing</title>
+    <link rel="icon" type="image/png" href="images/1.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Patrick+Hand&family=Ma+Shan+Zheng&display=swap');
+
+        :root {
+            --bg-main: #F4EAE0;
+            --bg-alt: #EBDDCB;
+            --text-main: #111111;
+            --border-main: #111111;
+
+            --patch-dark: #FFFFFF;
+            --patch-mid: #EBDDCB;
+            --patch-light: #4A4B46;
+            --patch-white: #FFFFFF;
+            --magic-gold: #D19C4C;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+            font-family: 'Comic Neue', cursive;
+            cursor: crosshair;
+            border: 14px solid var(--border-main);
+            min-height: 100vh;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .font-impact {
+            font-family: 'Patrick Hand', cursive;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .font-mono {
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+        }
+
+        .font-zh-comic {
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+
+        .comic-dots-bg {
+            background-image: radial-gradient(var(--border-main) 2px, transparent 2px);
+            background-size: 24px 24px;
+            opacity: 0.08;
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .comic-stripes-bg {
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(17, 17, 17, 0.06) 10px, rgba(17, 17, 17, 0.06) 20px);
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .comic-polka-bg {
+            background-image: radial-gradient(var(--bg-main) 3px, transparent 3px);
+            background-size: 30px 30px;
+            opacity: 0.15;
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .icon-3d {
+            filter: drop-shadow(4px 4px 0px var(--border-main));
+        }
+
+        @keyframes glitch {
+            0% {
+                transform: translate(0) rotate(0deg)
+            }
+
+            25% {
+                transform: translate(-3px, 3px) rotate(-2deg)
+            }
+
+            50% {
+                transform: translate(0px, -3px) rotate(2deg)
+            }
+
+            75% {
+                transform: translate(3px, 3px) rotate(0deg)
+            }
+
+            100% {
+                transform: translate(0) rotate(0deg)
+            }
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes bounceComic {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+                filter: drop-shadow(8px 8px 0px var(--border-main));
+            }
+
+            50% {
+                transform: translateY(-10px) scale(1.02);
+                filter: drop-shadow(14px 14px 0px var(--border-main));
+            }
+        }
+
+        .animate-glitch:hover {
+            animation: glitch 0.2s infinite alternate;
+        }
+
+        .animate-marquee {
+            animation: marquee 15s linear infinite;
+            display: flex;
+            width: max-content;
+        }
+
+        .comic-bounce {
+            animation: bounceComic 3s ease-in-out infinite;
+        }
+
+        .brutal-box {
+            border: 5px solid var(--border-main) !important;
+            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px !important;
+            box-shadow: 8px 8px 0px var(--border-main) !important;
+            background-color: var(--patch-dark);
+            color: var(--text-main);
+            transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .brutal-box:hover {
+            transform: translate(-4px, -4px) rotate(-1deg);
+            box-shadow: 12px 12px 0px var(--patch-light) !important;
+        }
+
+        .action-btn {
+            background: var(--patch-white);
+            border: 5px solid var(--border-main);
+            border-radius: 255px 25px 225px 25px/25px 225px 25px 255px;
+            color: var(--text-main);
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.5rem;
+            padding: 0.8rem 2.5rem;
+            position: relative;
+            transition: all 0.2s;
+            cursor: pointer;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-decoration: none;
+            box-shadow: 6px 6px 0px var(--border-main);
+            font-weight: bold;
+        }
+
+        .action-btn:hover {
+            background: var(--magic-gold);
+            color: var(--text-main);
+            transform: translate(-4px, -4px) scale(1.02);
+            box-shadow: 10px 10px 0px var(--border-main);
+        }
+
+        .action-btn.invert {
+            background: var(--patch-light);
+            color: var(--patch-white);
+        }
+
+        .action-btn.invert:hover {
+            background: var(--magic-gold);
+            color: var(--text-main);
+        }
+
+        .marquee-strip {
+            background: var(--magic-gold);
+            border-top: 6px solid var(--border-main);
+            border-bottom: 6px solid var(--border-main);
+            color: var(--text-main);
+            font-family: 'Patrick Hand', cursive;
+            box-shadow: 0 8px 0px var(--border-main);
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            border: 3px solid var(--border-main);
+            background: var(--bg-main);
+            border-radius: 255px 25px 225px 25px/25px 225px 25px 255px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .image-container img.main-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            mix-blend-mode: multiply;
+            transform: scale(1.1); 
+        }
+
+        /* Speech Bubble */
+        .speech-bubble {
+            position: relative;
+            background: #fff;
+            border: 5px solid #111;
+            border-radius: 50px;
+            padding: 15px 25px;
+            box-shadow: 6px 6px 0 #111;
+            display: inline-block;
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50px;
+            border-width: 20px 20px 0 0;
+            border-style: solid;
+            border-color: #fff transparent transparent transparent;
+            z-index: 2;
+        }
+
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -26px;
+            left: 47px;
+            border-width: 24px 24px 0 0;
+            border-style: solid;
+            border-color: #111 transparent transparent transparent;
+            z-index: 1;
+        }
+
+        .text-shadow-hard {
+            text-shadow: 4px 4px 0px var(--patch-light);
+        }
+
+        .text-shadow-white {
+            text-shadow: 3px 3px 0px var(--patch-white);
+        }
+
+        .text-shadow-gold {
+            text-shadow: 4px 4px 0px var(--magic-gold);
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .gallery-card {
+            background: white;
+            border: 5px solid var(--border-main);
+            padding: 15px;
+            padding-bottom: 40px;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            box-shadow: 10px 10px 0px var(--border-main);
+        }
+
+        .gallery-card:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            z-index: 50;
+            box-shadow: 20px 20px 0px var(--magic-gold);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border: 4px solid var(--border-main);
+            background: #F4EAE0;
+            mix-blend-mode: multiply;
+        }
+
+        .gallery-card::after {
+            content: 'DOG_FILE.EXE';
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.2rem;
+            color: var(--patch-light);
+            opacity: 0.6;
+        }
+
+        .gallery-card.tilt-left { transform: rotate(-3deg); }
+        .gallery-card.tilt-right { transform: rotate(3deg); }
+        .gallery-card.tilt-deep-left { transform: rotate(-6deg); }
+        .gallery-card.tilt-deep-right { transform: rotate(6deg); }
+
+        .gallery-card.color-1 { background-color: #FFFFFF; }
+        .gallery-card.color-2 { background-color: #EBDDCB; }
+        .gallery-card.color-3 { background-color: #F4EAE0; }
+    </style>
+</head>
+
+<body>
+
+    <nav
+        class="absolute top-[14px] left-[14px] w-[calc(100%-28px)] z-50 p-4 border-b-[6px] border-[#111111] bg-[#F4EAE0] overflow-hidden">
+        <div class="comic-dots-bg"></div>
+        <div class="max-w-7xl mx-auto w-full flex justify-between items-center relative z-10">
+
+            <a href="#" class="flex items-center gap-4 group animate-glitch">
+                <div class="w-16 h-16 bg-[#D19C4C] flex items-center justify-center border-[5px] border-[#111111] icon-3d"
+                    style="border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;">
+                    <span class="font-zh-comic text-4xl text-[#111111] font-bold transform -rotate-6">狗</span>
+                </div>
+                <span
+                    class="font-zh-comic text-4xl md:text-5xl text-[#111111] tracking-wide text-shadow-white font-bold">我的刀盾</span>
+            </a>
+
+            <div class="hidden md:flex gap-6 items-center bg-[#FFFFFF] px-8 py-3 border-[5px] border-[#111111] icon-3d"
+                style="border-radius: 15px 255px 15px 225px/255px 15px 225px 15px;">
+                <a href="#about"
+                    class="text-[#111111] hover:text-[#D19C4C] hover:underline font-impact text-xl uppercase">The
+                    Lore</a>
+                <a href="#tokenomics"
+                    class="text-[#111111] hover:text-[#D19C4C] hover:underline font-impact text-xl uppercase">Tokenomics</a>
+                <a href="#how-to-buy"
+                    class="text-[#111111] hover:text-[#D19C4C] hover:underline font-impact text-xl uppercase">How To
+                    Buy</a>
+                <a href="#ai-generator"
+                    class="text-[#111111] hover:text-[#D19C4C] hover:underline font-impact text-xl uppercase">The
+                    Armory</a>
+                <a href="#gallery"
+                    class="text-[#111111] hover:text-[#D19C4C] hover:underline font-impact text-xl uppercase">Gallery</a>
+            </div>
+
+            <div class="hidden md:flex gap-4">
+                <a href="https://x.com/whatthedogdoins" target="_blank" class="action-btn text-base px-6 py-2">
+                    X
+                </a>
+                <a href="https://t.me/+4lNA4gS5srk5NWM0" target="_blank" class="action-btn text-base px-6 py-2">
+                    TELEGRAM
+                </a>
+            </div>
+
+            <button id="menu-btn"
+                class="md:hidden text-[#111111] text-4xl p-2 bg-[#D19C4C] border-[5px] border-[#111111] icon-3d"
+                style="border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;">
+                ☰
+            </button>
+        </div>
+
+        <div id="mobile-menu"
+            class="fixed inset-0 bg-[#4A4B46] z-40 hidden flex-col items-center justify-center border-l-8 border-[#111111]">
+            <div class="comic-polka-bg"></div>
+            <ul class="flex flex-col gap-8 text-center font-impact text-5xl relative z-10 text-[#FFFFFF]">
+                <li><a href="#about" class="menu-link hover:line-through block hover:text-[#D19C4C]">THE LORE</a></li>
+                <li><a href="#tokenomics" class="menu-link hover:line-through block hover:text-[#D19C4C]">TOKENOMICS</a>
+                </li>
+                <li><a href="#how-to-buy" class="menu-link hover:line-through block hover:text-[#D19C4C]">HOW TO BUY</a>
+                </li>
+                <li><a href="#ai-generator" class="menu-link hover:line-through block hover:text-[#D19C4C]">THE
+                        ARMORY</a></li>
+                <li><a href="#gallery" class="menu-link hover:line-through block hover:text-[#D19C4C]">GALLERY</a></li>
+                <li><a href="https://x.com/whatthedogdoins" target="_blank"
+                        class="action-btn !text-3xl mt-6 block !bg-[#111111] !text-[#FFFFFF]">X</a></li>
+                <li><a href="https://t.me/+4lNA4gS5srk5NWM0" target="_blank"
+                        class="action-btn !text-3xl mt-2 block !bg-[#D19C4C] !text-[#111111]">TELEGRAM</a></li>
+            </ul>
+            <button id="close-menu"
+                class="absolute top-8 right-8 text-[#111111] text-5xl bg-[#FFFFFF] w-16 h-16 border-[5px] border-[#111111] flex items-center justify-center hover:bg-[#D19C4C] icon-3d"
+                style="border-radius: 50%;">X</button>
+        </div>
+    </nav>
+
+    <header class="relative z-10 min-h-screen pt-40 px-4 overflow-hidden flex items-center justify-center bg-[#F4EAE0]">
+        <div class="comic-dots-bg"></div>
+
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-20">
+
+            <div class="text-center lg:text-left order-2 lg:order-1 relative">
+
+                <div class="speech-bubble mb-8 transform -rotate-3 animate-glitch inline-block">
+                    <h2
+                        class="font-zh-comic text-5xl md:text-7xl text-[#D19C4C] font-bold text-shadow-hard leading-none m-0 p-0">
+                        我的刀盾
+                    </h2>
+                </div>
+
+                <h1 id="hero-title"
+                    class="font-impact text-5xl md:text-6xl lg:text-7xl leading-[1] mb-6 text-[#111111] text-shadow-white relative z-10">
+                    WHAT THE DOG <br><span class="text-[#D19C4C] text-shadow-hard">DOING?!</span>
+                </h1>
+
+                <p
+                    class="font-mono text-[#111111] text-xl mb-8 max-w-lg p-6 brutal-box bg-[#FFFFFF] leading-relaxed text-left border-dashed">
+                    <strong class="text-[#4A4B46] font-black text-2xl">My Sword. My Shield. My Dog.</strong><br>
+                    The legendary internet brainrot meme born from a misheard translation.
+                </p>
+
+                <div class="flex flex-col gap-4 max-w-lg mx-auto lg:mx-0 mb-10">
+                    <div class="relative group p-3 brutal-box bg-[#EBDDCB] transform rotate-1">
+                        <div class="flex items-center">
+                            <span
+                                class="bg-[#4A4B46] text-[#FFFFFF] font-impact text-2xl px-5 py-2 mr-3 border-[4px] border-[#111111] icon-3d"
+                                style="border-radius: 10px;">CA</span>
+                            <code
+                                class="font-mono text-[#111111] font-bold text-sm md:text-lg tracking-wide w-full truncate bg-[#FFFFFF] px-3 py-3 border-[3px] border-[#111111] rounded-md shadow-inner">6iA73gWCKkLWKbVr8rgibV57MMRxzsaqS9cWpgKBpump</code>
+                            <button onclick="copyCA()"
+                                class="ml-3 px-6 py-3 bg-[#D19C4C] font-impact text-xl text-[#111111] hover:bg-[#4A4B46] hover:text-[#FFFFFF] border-[4px] border-[#111111] transition-all icon-3d"
+                                style="border-radius: 12px;">
+                                COPY
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center lg:justify-start gap-6">
+                    <a href="https://pump.fun/coin/6iA73gWCKkLWKbVr8rgibV57MMRxzsaqS9cWpgKBpump" target="_blank"
+                        class="action-btn !text-2xl !py-4">
+                        BUY TOKEN
+                        <svg class="icon-3d" width="28" height="28" viewBox="0 0 24 24" fill="#D19C4C" stroke="#111"
+                            stroke-width="2">
+                            <path d="M12 2L15 9L22 9L16 14L18 21L12 17L6 21L8 14L2 9L9 9Z" />
+                        </svg>
+                    </a>
+                    <a href="https://memedepot.com/d/t99fw6-my-depot" target="_blank"
+                        class="action-btn invert !text-2xl !py-4">MEME DEPOT</a>
+                </div>
+            </div>
+
+            <div class="relative order-1 lg:order-2 flex justify-center mt-10 lg:mt-0 comic-bounce">
+                <div
+                    class="absolute -top-10 -right-10 font-zh-comic text-[12rem] text-[#D19C4C] opacity-30 transform rotate-12 pointer-events-none z-0">
+                    盾</div>
+
+                <div class="image-container transform rotate-3 bg-[#F4EAE0] z-10 icon-3d">
+                    <img src="images/test.gif" alt="What the Dog Doing" class="main-img border-b-[6px] border-[#111111]">
+
+                    <div class="p-6 text-center border-t-[5px] border-[#111111] bg-[#4A4B46]">
+                        <span class="text-[#D19C4C] font-zh-comic text-4xl tracking-widest font-bold text-shadow-white">
+                            我的刀盾
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="marquee-strip overflow-hidden py-4 relative z-20 transform -rotate-2 w-[105%] -ml-2">
+        <div class="flex whitespace-nowrap overflow-hidden">
+            <div class="animate-marquee items-center font-black">
+                <span class="mx-8 text-4xl flex items-center gap-6 text-[#111111]">WHAT THE DOG DOING</span>
+                <span
+                    class="mx-8 font-zh-comic text-5xl flex items-center gap-6 text-[#FFFFFF] text-shadow-hard">我的刀盾</span>
+                <span class="mx-8 text-4xl flex items-center gap-6 text-[#111111]">MY SWORD AND SHIELD</span>
+                <span
+                    class="mx-8 font-zh-comic text-5xl flex items-center gap-6 text-[#FFFFFF] text-shadow-hard">我的刀盾</span>
+                <span class="mx-8 text-4xl flex items-center gap-6 text-[#111111]">WHAT THE DOG DOING</span>
+                <span
+                    class="mx-8 font-zh-comic text-5xl flex items-center gap-6 text-[#FFFFFF] text-shadow-hard">我的刀盾</span>
+                <span class="mx-8 text-4xl flex items-center gap-6 text-[#111111]">MY SWORD AND SHIELD</span>
+                <span
+                    class="mx-8 font-zh-comic text-5xl flex items-center gap-6 text-[#FFFFFF] text-shadow-hard">我的刀盾</span>
+            </div>
+        </div>
+    </div>
+
+    <section id="about" class="relative z-10 py-32 bg-[#EBDDCB] border-b-[6px] border-[#111111] overflow-hidden">
+        <div class="comic-stripes-bg"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-20">
+
+            <div class="flex flex-col items-center mb-16">
+                <div class="py-4 px-12 brutal-box bg-[#FFFFFF] transform -rotate-2 text-center">
+                    <h2 class="font-impact text-5xl md:text-6xl text-[#111111] tracking-widest text-shadow-gold">
+                        THE LORE OF THE DOG
+                    </h2>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="image-container transform -rotate-3 bg-[#F4EAE0] p-4 icon-3d">
+                    <img src="images/1.png" alt="Dog Meme Lore" class="main-img border-[4px] border-[#111111] rounded-xl" />
+                </div>
+
+                <div class="relative p-10 md:p-12 brutal-box bg-[#FFFFFF] text-[#111111] icon-3d">
+                    <div class="absolute -top-8 -right-8 text-2xl font-impact bg-[#D19C4C] text-[#111111] p-4 border-[5px] border-[#111111] shadow-[6px_6px_0_#111111] transform rotate-6"
+                        style="border-radius: 50%;">
+                        LORE.TXT
+                    </div>
+
+                    <h3
+                        class="font-zh-comic text-6xl mb-4 text-[#D19C4C] border-b-[5px] border-[#111111] pb-4 text-shadow-hard">
+                        我的刀盾
+                    </h3>
+                    <h4 class="font-impact text-3xl mb-6 text-[#4A4B46] uppercase">
+                        "What the dog doing?"
+                    </h4>
+
+                    <div class="font-mono text-xl font-bold leading-relaxed space-y-6 text-[#222222]">
+                        <p>
+                            The phrase <span class="bg-[#D19C4C] px-2 border-2 border-[#111]">“What the dog
+                                doing?”</span> comes from an old internet video. The weird grammar made it a legendary
+                            reaction meme.
+                        </p>
+                        <p>
+                            But then, Chinese internet culture remixed it! People realized the phrase sounds exactly
+                            like: <br>
+                            <span class="font-zh-comic text-4xl text-[#4A4B46] block mt-2 text-center">“wǒ de dāo dùn”
+                                (我的刀盾)</span>
+                        </p>
+                        <blockquote
+                            class="border-l-[10px] border-[#D19C4C] pl-6 italic text-[#111111] bg-[#F4EAE0] p-6 border-y-[4px] border-r-[4px] border-[#111111] text-2xl"
+                            style="border-radius: 20px;">
+                            Which literally translates to: 👉 "My sword and shield."
+                        </blockquote>
+                        <p>
+                            Thanks to this phonetic mishearing, the meme evolved into a confused dog holding medieval
+                            weapons. Pure brainrot magic! 🐕⚔️
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee-strip overflow-hidden py-4 relative z-20 transform rotate-2 w-[105%] -ml-2 mb-[-30px]">
+        <div class="flex whitespace-nowrap overflow-hidden">
+            <div class="animate-marquee items-center font-black">
+                <span class="mx-8 text-4xl flex items-center gap-6 text-[#111111]">FORGE YOUR WEAPON</span>
+                <span
+                    class="mx-8 font-zh-comic text-5xl flex items-center gap-6 text-[#FFFFFF] text-shadow-hard">我的刀盾</span>
+                <span class="mx-8 text-4xl flex items-center gap-6 text-[#111111]">PROTECT THE BAG</span>
+                <span
+                    class="mx-8 font-zh-comic text-5xl flex items-center gap-6 text-[#FFFFFF] text-shadow-hard">我的刀盾</span>
+                <span class="mx-8 text-4xl flex items-center gap-6 text-[#111111]">FORGE YOUR WEAPON</span>
+                <span
+                    class="mx-8 font-zh-comic text-5xl flex items-center gap-6 text-[#FFFFFF] text-shadow-hard">我的刀盾</span>
+                <span class="mx-8 text-4xl flex items-center gap-6 text-[#111111]">PROTECT THE BAG</span>
+                <span
+                    class="mx-8 font-zh-comic text-5xl flex items-center gap-6 text-[#FFFFFF] text-shadow-hard">我的刀盾</span>
+            </div>
+        </div>
+    </div>
+
+
+    <section id="meme-breakdown"
+        class="relative z-10 py-32 bg-[#F4EAE0] border-b-[6px] border-[#111111] overflow-hidden">
+        <div class="comic-dots-bg"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-20">
+
+            <div class="flex flex-col items-center mb-16">
+                <div class="py-4 px-12 brutal-box bg-[#D19C4C] transform rotate-1 text-center">
+                    <h2 class="font-impact text-5xl md:text-6xl text-[#111111] tracking-widest text-shadow-white">
+                        MEME EXPLAINED
+                    </h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+
+                <div class="brutal-box bg-[#FFFFFF] p-8 flex flex-col justify-between transform hover:rotate-1">
+                    <div>
+                        <div
+                            class="w-12 h-12 bg-[#D19C4C] text-[#111] font-impact text-3xl flex items-center justify-center border-[4px] border-[#111] rounded-full mb-4 icon-3d">
+                            1</div>
+                        <h3
+                            class="font-impact text-2xl mb-3 text-[#4A4B46] uppercase border-b-[3px] border-[#111] pb-2 border-dashed">
+                            The Original Meme (2013-14)</h3>
+                        <p class="font-mono text-lg font-bold text-[#222]">
+                            The phrase <span class="bg-[#D19C4C] px-1 border-2 border-[#111]">“What the dog
+                                doing?”</span> comes from an old short internet video where someone looks at a dog and
+                            says the grammatically incorrect sentence: “What the dog doing?” Instead of “What is the dog
+                            doing?”
+                        </p>
+                    </div>
+                    <div
+                        class="mt-4 p-4 bg-[#F4EAE0] border-[3px] border-[#111] rounded-xl font-mono text-base font-bold italic">
+                        The weird grammar made it funny and it spread as a reaction meme when a creature is acting
+                        weird.
+                    </div>
+                </div>
+
+                <div
+                    class="brutal-box bg-[#F4EAE0] p-8 flex flex-col justify-between transform -rotate-1 lg:col-span-2">
+                    <div>
+                        <div
+                            class="w-12 h-12 bg-[#D19C4C] text-[#111] font-impact text-3xl flex items-center justify-center border-[4px] border-[#111] rounded-full mb-4 icon-3d">
+                            2</div>
+                        <h3
+                            class="font-impact text-2xl mb-3 text-[#4A4B46] uppercase border-b-[3px] border-[#111] pb-2 border-dashed">
+                            The Chinese Brainrot Twist: <span class="font-zh-comic text-3xl text-[#111]">我的刀盾</span>
+                        </h3>
+                        <p class="font-mono text-lg font-bold text-[#222] mb-4">
+                            Later the meme got remixed by Chinese internet culture. People noticed the phrase sounds a
+                            bit like: <span class="text-[#D19C4C] text-xl">“wǒ de dāo dùn” (我的刀盾)</span> which literally
+                            means: 👉 “my sword and shield.”
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 text-center mt-4">
+                        <div class="bg-[#FFFFFF] p-3 border-[3px] border-[#111] rounded-lg icon-3d">
+                            <span class="block text-[#4A4B46] font-impact text-xl">What the</span>
+                            <span class="block font-zh-comic text-3xl text-[#111]">我的 (wǒ de)</span>
+                        </div>
+                        <div class="bg-[#FFFFFF] p-3 border-[3px] border-[#111] rounded-lg icon-3d">
+                            <span class="block text-[#4A4B46] font-impact text-xl">Dog</span>
+                            <span class="block font-zh-comic text-3xl text-[#111]">刀 (dāo)</span>
+                        </div>
+                        <div class="bg-[#FFFFFF] p-3 border-[3px] border-[#111] rounded-lg icon-3d">
+                            <span class="block text-[#4A4B46] font-impact text-xl">Doing</span>
+                            <span class="block font-zh-comic text-3xl text-[#111]">盾 (dùn)</span>
+                        </div>
+                    </div>
+                    <p class="font-mono text-sm font-bold text-[#444] mt-3 text-center">This happened because of a
+                        phonetic mishearing (空耳 / soramimi).</p>
+                </div>
+
+                <div class="brutal-box bg-[#FFFFFF] p-8 flex flex-col justify-between transform rotate-2">
+                    <div>
+                        <div
+                            class="w-12 h-12 bg-[#D19C4C] text-[#111] font-impact text-3xl flex items-center justify-center border-[4px] border-[#111] rounded-full mb-4 icon-3d">
+                            3</div>
+                        <h3
+                            class="font-impact text-2xl mb-3 text-[#4A4B46] uppercase border-b-[3px] border-[#111] pb-2 border-dashed">
+                            The Modern Version (2025-26)</h3>
+                        <p class="font-mono text-lg font-bold text-[#222]">
+                            The meme exploded again thanks to TikTok/Douyin edits, weird AI dog videos, meme coins, and
+                            “Chinese brainrot” culture.
+                        </p>
+                    </div>
+                    <div
+                        class="mt-4 p-4 bg-[#EBDDCB] border-[3px] border-[#111] rounded-xl font-mono text-base font-bold">
+                        <span class="text-[#D19C4C] text-xl">🐕</span> Confused dog<br>
+                        <span class="text-[#4A4B46] text-xl">⚔️</span> Holding sword and shield<br>
+                        <span class="text-[#111] text-xl">🀄</span> Caption: 我的刀盾
+                    </div>
+                </div>
+
+                <div class="brutal-box bg-[#F4EAE0] p-8 flex flex-col justify-between transform -rotate-1">
+                    <div>
+                        <div
+                            class="w-12 h-12 bg-[#D19C4C] text-[#111] font-impact text-3xl flex items-center justify-center border-[4px] border-[#111] rounded-full mb-4 icon-3d">
+                            4</div>
+                        <h3
+                            class="font-impact text-2xl mb-3 text-[#4A4B46] uppercase border-b-[3px] border-[#111] pb-2 border-dashed">
+                            Why It's Funny</h3>
+                        <ul class="font-mono text-lg font-bold text-[#222] space-y-3">
+                            <li><span class="text-[#D19C4C] text-xl">1️⃣</span> Broken English.</li>
+                            <li><span class="text-[#D19C4C] text-xl">2️⃣</span> Chinese phonetic joke (my sword and
+                                shield).</li>
+                            <li><span class="text-[#D19C4C] text-xl">3️⃣</span> Random visual chaos and absurd edits.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div
+                    class="brutal-box bg-[#4A4B46] text-[#FFF] p-8 flex flex-col justify-center items-center text-center transform rotate-1">
+                    <div
+                        class="w-16 h-16 bg-[#D19C4C] text-[#111] font-impact text-4xl flex items-center justify-center border-[4px] border-[#111] rounded-full mb-6 icon-3d">
+                        5</div>
+                    <h3 class="font-impact text-3xl mb-4 text-[#D19C4C] uppercase">How People Actually Use It</h3>
+                    <p class="font-mono text-xl font-bold text-[#FFF]">
+                        People spam it when something makes zero sense.<br><br>
+                        <span
+                            class="bg-[#FFF] text-[#111] px-3 py-1 border-[3px] border-[#111] inline-block transform rotate-2">PURE
+                            INTERNET BRAINROT.</span>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="tokenomics" class="relative z-10 py-32 bg-[#4A4B46] border-b-[6px] border-[#111111] overflow-hidden">
+        <div class="comic-polka-bg"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-20">
+            <div class="text-center mb-20">
+                <h2
+                    class="font-impact text-5xl md:text-6xl text-[#111111] bg-[#D19C4C] inline-block px-12 py-5 brutal-box transform rotate-1 text-shadow-white">
+                    TOKENOMICS
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div
+                    class="brutal-box bg-[#FFFFFF] p-10 text-center flex flex-col items-center justify-center transform hover:-rotate-3">
+                    <span class="text-[#D19C4C] font-zh-comic text-5xl mb-2 text-shadow-hard icon-3d">犬</span>
+                    <span
+                        class="text-[#4A4B46] font-impact text-2xl font-bold mb-2 uppercase border-b-[4px] border-[#111111] pb-2">Supply</span>
+                    <h3 class="font-impact text-5xl text-[#111111] mt-4">100% COM</h3>
+                    <p class="font-mono text-lg font-bold text-[#444444] mt-4">OWNED BY DOGS</p>
+                </div>
+
+                <div
+                    class="brutal-box bg-[#EBDDCB] p-10 text-center flex flex-col items-center justify-center transform scale-105 hover:rotate-2 z-10">
+                    <span class="text-[#D19C4C] font-zh-comic text-6xl mb-2 text-shadow-hard icon-3d">盾</span>
+                    <span
+                        class="text-[#4A4B46] font-impact text-2xl font-bold mb-2 uppercase border-b-[4px] border-[#111111] pb-2">Taxes</span>
+                    <h3 class="font-impact text-6xl text-[#111111] mt-4">0% / 0%</h3>
+                    <p
+                        class="font-mono text-xl font-bold text-[#444444] mt-4 bg-[#FFFFFF] px-4 py-2 border-2 border-[#111] icon-3d">
+                        PURE HODL</p>
+                </div>
+
+                <div
+                    class="brutal-box bg-[#FFFFFF] p-10 text-center flex flex-col items-center justify-center transform hover:-rotate-2">
+                    <span class="text-[#D19C4C] font-zh-comic text-5xl mb-2 text-shadow-hard icon-3d">刀</span>
+                    <span
+                        class="text-[#4A4B46] font-impact text-2xl font-bold mb-2 uppercase border-b-[4px] border-[#111111] pb-2">Security</span>
+                    <h3 class="font-impact text-5xl text-[#111111] mt-4">BURNED</h3>
+                    <p class="font-mono text-lg font-bold text-[#444444] mt-4">RENOUNCED. NO TRICKS.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-to-buy" class="relative z-10 py-32 bg-[#F4EAE0] overflow-hidden">
+        <div class="comic-dots-bg"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-20">
+            <div class="flex flex-col items-center mb-20">
+                <div class="py-4 px-12 brutal-box bg-[#D19C4C] transform -rotate-1">
+                    <h2
+                        class="font-impact text-5xl md:text-6xl text-center text-[#111111] tracking-widest text-shadow-white">
+                        HOW TO BUY
+                    </h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="brutal-box bg-[#FFFFFF] p-8 relative pt-16 mt-6">
+                    <div
+                        class="absolute -top-8 left-1/2 transform -translate-x-1/2 w-16 h-16 bg-[#D19C4C] text-[#111111] font-zh-comic text-4xl flex items-center justify-center border-[5px] border-[#111111] shadow-[4px_4px_0_#111111] rounded-full icon-3d">
+                        一</div>
+                    <h4
+                        class="font-impact text-3xl text-[#4A4B46] mb-4 text-center border-b-[4px] border-[#111111] border-dashed pb-2">
+                        WALLET</h4>
+                    <p class="font-mono text-lg font-bold text-[#444444] text-center">Get Phantom or Solflare. Don't be
+                        a dog without a shield.</p>
+                </div>
+                <div class="brutal-box bg-[#EBDDCB] p-8 relative pt-16 mt-6 transform rotate-2">
+                    <div
+                        class="absolute -top-8 left-1/2 transform -translate-x-1/2 w-16 h-16 bg-[#D19C4C] text-[#111111] font-zh-comic text-4xl flex items-center justify-center border-[5px] border-[#111111] shadow-[4px_4px_0_#111111] rounded-full icon-3d">
+                        二</div>
+                    <h4
+                        class="font-impact text-3xl text-[#4A4B46] mb-4 text-center border-b-[4px] border-[#111111] border-dashed pb-2">
+                        GET SOL</h4>
+                    <p class="font-mono text-lg font-bold text-[#444444] text-center">Buy SOL and send it to your
+                        wallet. Gas money for the battle.</p>
+                </div>
+                <div class="brutal-box bg-[#FFFFFF] p-8 relative pt-16 mt-6 transform -rotate-1">
+                    <div
+                        class="absolute -top-8 left-1/2 transform -translate-x-1/2 w-16 h-16 bg-[#D19C4C] text-[#111111] font-zh-comic text-4xl flex items-center justify-center border-[5px] border-[#111111] shadow-[4px_4px_0_#111111] rounded-full icon-3d">
+                        三</div>
+                    <h4
+                        class="font-impact text-3xl text-[#4A4B46] mb-4 text-center border-b-[4px] border-[#111111] border-dashed pb-2">
+                        GO TO DEX</h4>
+                    <p class="font-mono text-lg font-bold text-[#444444] text-center">Head over to Pump.fun or Raydium.
+                        Connect your wallet.</p>
+                </div>
+                <div class="brutal-box bg-[#EBDDCB] p-8 relative pt-16 mt-6 transform rotate-1">
+                    <div
+                        class="absolute -top-8 left-1/2 transform -translate-x-1/2 w-16 h-16 bg-[#D19C4C] text-[#111111] font-zh-comic text-4xl flex items-center justify-center border-[5px] border-[#111111] shadow-[4px_4px_0_#111111] rounded-full icon-3d">
+                        四</div>
+                    <h4
+                        class="font-impact text-3xl text-[#4A4B46] mb-4 text-center border-b-[4px] border-[#111111] border-dashed pb-2">
+                        SWAP & HODL</h4>
+                    <p class="font-mono text-lg font-bold text-[#444444] text-center">Paste the CA, smash buy, and let
+                        the dog defend your bags.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee-strip overflow-hidden py-4 relative z-20 transform -rotate-1 w-[105%] -ml-2 mb-[-30px]">
+        <div class="flex whitespace-nowrap overflow-hidden">
+            <div class="animate-marquee items-center font-black">
+                <span class="mx-8 text-4xl flex items-center gap-6 text-[#111111]">SMASH THE BUY BUTTON</span>
+                <span
+                    class="mx-8 font-zh-comic text-5xl flex items-center gap-6 text-[#FFFFFF] text-shadow-hard">我的刀盾</span>
+                <span class="mx-8 text-4xl flex items-center gap-6 text-[#111111]">NO TAXES NO BULLSHIT</span>
+                <span
+                    class="mx-8 font-zh-comic text-5xl flex items-center gap-6 text-[#FFFFFF] text-shadow-hard">我的刀盾</span>
+                <span class="mx-8 text-4xl flex items-center gap-6 text-[#111111]">SMASH THE BUY BUTTON</span>
+                <span
+                    class="mx-8 font-zh-comic text-5xl flex items-center gap-6 text-[#FFFFFF] text-shadow-hard">我的刀盾</span>
+                <span class="mx-8 text-4xl flex items-center gap-6 text-[#111111]">NO TAXES NO BULLSHIT</span>
+                <span
+                    class="mx-8 font-zh-comic text-5xl flex items-center gap-6 text-[#FFFFFF] text-shadow-hard">我的刀盾</span>
+            </div>
+        </div>
+    </div>
+
+
+    <section id="ai-generator" class="relative z-10 py-32 bg-[#EBDDCB] border-t-[6px] border-[#111111] overflow-hidden">
+        <div class="comic-stripes-bg"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-20">
+
+            <div class="text-center mb-16">
+                <h2
+                    class="font-impact text-5xl md:text-6xl text-[#111111] bg-[#FFFFFF] inline-block px-12 py-5 transform rotate-2 brutal-box text-shadow-gold">
+                    THE ARMORY (GENERATOR)
+                </h2>
+                <br>
+                <p class="font-mono text-xl text-[#111111] font-bold mt-8 bg-[#D19C4C] inline-block px-8 py-3 border-[5px] border-[#111111] icon-3d"
+                    style="border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;">Forge your own Dog Warrior.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-stretch">
+
+                <div class="brutal-box bg-[#FFFFFF] p-10 flex flex-col gap-6">
+                    <div
+                        class="text-left font-impact text-2xl font-bold text-[#4A4B46] border-b-[5px] border-[#111111] border-dashed pb-4 uppercase flex items-center gap-3">
+                        <span class="font-zh-comic text-4xl text-[#D19C4C]">刀</span>
+                        Forge_Parameters
+                    </div>
+
+                    <div
+                        class="flex justify-center border-b-[5px] border-[#EBDDCB] pb-8 mb-4 bg-[#F4EAE0] rounded-xl p-4">
+                        <img src="images/1.png" alt="Reference Image" class="max-h-56 w-auto object-contain"
+                            style="mix-blend-mode: multiply;">
+                    </div>
+
+                    <div class="bg-[#F4EAE0] border-[5px] border-[#111111] p-4 icon-3d">
+                        <label class="font-impact text-lg text-[#111111] block mb-2">UPLOAD ADDITIONAL IMAGE:</label>
+                        <div class="relative">
+                            <input type="file" id="image-upload" accept="image/*" class="hidden">
+                            <button id="upload-btn" type="button"
+                                class="w-full bg-[#D19C4C] text-[#111111] font-impact text-lg py-3 px-4 rounded-lg border-[5px] border-[#111111] hover:bg-[#4A4B46] hover:text-[#FFFFFF] transition-colors flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12">
+                                    </path>
+                                </svg>
+                                UPLOAD
+                            </button>
+                        </div>
+                        <div id="uploaded-preview" class="mt-2 hidden">
+                            <img id="uploaded-img" src="" alt="Uploaded Image"
+                                class="w-1/3 h-auto rounded-xl mx-auto border-[3px] border-[#111111]">
+                            <button id="remove-upload"
+                                class="mt-2 text-sm font-impact text-red-600 hover:text-red-800">REMOVE</button>
+                        </div>
+                    </div>
+
+                    <div class="flex-grow flex flex-col gap-4">
+                        <label class="font-impact text-3xl text-[#111111]">VISION (PROMPT):</label>
+                        <textarea id="ai-prompt"
+                            class="w-full flex-grow bg-[#FAFAFA] text-[#111111] font-mono text-xl p-6 border-[5px] border-[#111111] focus:outline-none focus:border-[#4A4B46] resize-none icon-3d"
+                            style="border-radius: 20px 255px 20px 225px/255px 20px 225px 20px;" rows="3"
+                            placeholder="A chubby dog holding a glowing sword and wooden shield..."></textarea>
+                    </div>
+
+                    <button id="btn-generate"
+                        class="action-btn w-full !py-5 !text-2xl flex justify-center items-center gap-4 text-[#111111] !bg-[#D19C4C] hover:!bg-[#4A4B46] hover:!text-[#FFFFFF]">
+                        FORGE WARRIOR
+                        <svg class="icon-3d" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="12" x2="20" y2="20"></line>
+                            <path d="M14 4 L16 8 L20 10 L16 12 L14 16 L12 12 L8 10 L12 8 Z" fill="#FFFFFF"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="brutal-box bg-[#4A4B46] p-10 flex flex-col items-center justify-center min-h-[450px]">
+                    <div class="w-full text-right font-mono text-lg font-bold text-[#D19C4C] mb-auto uppercase">
+                        Dog_Console.exe
+                    </div>
+
+                    <div id="ai-placeholder" class="text-center my-auto">
+                        <div class="font-zh-comic text-8xl text-[#FFFFFF] mb-6 opacity-20">[ 狗 ]</div>
+                        <p class="font-mono text-2xl font-bold text-[#F4EAE0]">WAITING FOR PROMPT...</p>
+                    </div>
+
+                    <div id="ai-loading" class="hidden text-center my-auto w-full">
+                        <div class="font-impact text-5xl animate-glitch mb-8 text-[#D19C4C] text-shadow-hard">
+                            FORGING...
+                        </div>
+                        <div class="w-full h-8 bg-[#FFFFFF] mx-auto border-[5px] border-[#111111] overflow-hidden icon-3d"
+                            style="border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;">
+                            <div
+                                class="h-full bg-[#D19C4C] w-1/2 animate-[marquee_1s_ease-in-out_infinite_alternate] border-r-[5px] border-[#111111]">
+                            </div>
+                        </div>
+                    </div>
+
+                    <img id="ai-result-img" src=""
+                        class="hidden w-full h-auto max-h-[400px] object-cover border-[6px] border-[#111111] mt-6 icon-3d"
+                        style="border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;">
+                    <button id="btn-download" class="hidden action-btn mt-6 !py-3 !text-xl !bg-[#D19C4C] hover:!bg-[#FFFFFF] w-full">
+                        DOWNLOAD WARRIOR
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="relative z-10 py-32 bg-[#F4EAE0] border-y-[6px] border-[#111111] overflow-hidden">
+        <div class="comic-dots-bg"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-20">
+            <div class="flex flex-col items-center mb-20">
+                <div class="py-4 px-16 brutal-box bg-[#D19C4C] transform rotate-2 text-center">
+                    <h2 class="font-impact text-5xl md:text-6xl text-[#111111] tracking-widest text-shadow-white">
+                        MEME GALLERY
+                    </h2>
+                </div>
+                <p class="font-zh-comic text-5xl mt-8 text-[#4A4B46] text-shadow-white">我的刀盾</p>
+            </div>
+
+            <div class="gallery-container">
+                <div class="gallery-card tilt-left color-1">
+                    <img src="images/1.png" alt="Meme 1">
+                </div>
+                <div class="gallery-card tilt-right color-2">
+                    <img src="images/2.png" alt="Meme 2">
+                </div>
+                <div class="gallery-card tilt-deep-left color-3">
+                    <img src="images/3.png" alt="Meme 3">
+                </div>
+                <div class="gallery-card tilt-deep-right color-1">
+                    <img src="images/4.png" alt="Meme 4">
+                </div>
+                <div class="gallery-card tilt-left color-2">
+                    <img src="images/5.png" alt="Meme 5">
+                </div>
+                <div class="gallery-card tilt-right color-3">
+                    <img src="images/6.png" alt="Meme 6">
+                </div>
+                <div class="gallery-card tilt-deep-left color-1">
+                    <img src="images/7.png" alt="Meme 7">
+                </div>
+                <div class="gallery-card tilt-deep-right color-2">
+                    <img src="images/8.png" alt="Meme 8">
+                </div>
+                <div class="gallery-card tilt-left color-3">
+                    <img src="images/9.png" alt="Meme 9">
+                </div>
+                <div class="gallery-card tilt-right color-1">
+                    <img src="images/10.png" alt="Meme 10">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="relative z-10 bg-[#FFFFFF] text-[#111111] py-16 border-t-[6px] border-[#111111]">
+        <div
+            class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-10 text-center md:text-left">
+
+            <div class="brutal-box bg-[#EBDDCB] p-8 inline-block transform -rotate-1 icon-3d">
+                <h3 class="font-zh-comic text-6xl text-[#D19C4C] text-shadow-hard mb-2">我的刀盾</h3>
+                <h3 class="font-impact text-3xl md:text-4xl text-[#111111]">WHAT THE DOG DOING</h3>
+            </div>
+
+            <div class="flex gap-6">
+                <a href="https://x.com/whatthedogdoins" target="_blank"
+                    class="w-20 h-20 bg-[#D19C4C] text-[#111111] flex items-center justify-center font-impact text-4xl border-[5px] border-[#111111] hover:bg-[#4A4B46] hover:text-[#FFFFFF] transition-all transform hover:scale-110 icon-3d"
+                    style="border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;">X</a>
+                <a href="https://t.me/+4lNA4gS5srk5NWM0" target="_blank"
+                    class="w-20 h-20 bg-[#FFFFFF] text-[#111111] flex items-center justify-center font-impact text-3xl border-[5px] border-[#111111] hover:bg-[#4A4B46] hover:text-[#FFFFFF] transition-all transform hover:scale-110 icon-3d"
+                    style="border-radius: 15px 255px 15px 225px/255px 15px 225px 15px;">TG</a>
+                <a href="https://dexscreener.com/solana/9rpsv1vwy6itwjihsbjrbpw2z36aeicnaiktyqtnxxcr" target="_blank"
+                    class="w-20 h-20 bg-[#4A4B46] text-[#FFFFFF] flex items-center justify-center font-impact text-3xl border-[5px] border-[#111111] hover:bg-[#D19C4C] hover:text-[#111111] transition-all transform hover:scale-110 icon-3d"
+                    style="border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;">DEX</a>
+            </div>
+        </div>
+
+        <div
+            class="mt-16 pt-8 border-t-[5px] border-[#111111] border-dashed text-center font-mono text-xl font-bold text-[#444444] mx-6">
+            <p>NOT FINANCIAL ADVICE. PURE BRAINROT. © 2026 <span class="font-zh-comic text-3xl text-[#111]">我的刀盾</span>.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuLinks = document.querySelectorAll('.menu-link');
+
+        function toggleMenu() {
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.add('flex');
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        closeMenuBtn.addEventListener('click', toggleMenu);
+        menuLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        function copyCA() {
+            const ca = "6iA73gWCKkLWKbVr8rgibV57MMRxzsaqS9cWpgKBpump";
+            navigator.clipboard.writeText(ca);
+            alert("⚔️ CA COPIED: " + ca);
+        }
+
+        const btnGenerate = document.getElementById('btn-generate');
+        const promptInput = document.getElementById('ai-prompt');
+        const placeholder = document.getElementById('ai-placeholder');
+        const loadingState = document.getElementById('ai-loading');
+        const resultImg = document.getElementById('ai-result-img');
+        const imageUpload = document.getElementById('image-upload');
+        const uploadedPreview = document.getElementById('uploaded-preview');
+        const uploadedImg = document.getElementById('uploaded-img');
+        const removeUploadBtn = document.getElementById('remove-upload');
+        const btnDownload = document.getElementById('btn-download');
+
+        const API_URL = 'pfp-api.php';
+        const BASE_IMAGE_PATH = 'images/1.png';
+        let uploadedImageData = null;
+
+        function convertImageToBase64(imageUrl) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.crossOrigin = 'Anonymous';
+                img.onload = function () {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    ctx.drawImage(img, 0, 0);
+                    resolve(canvas.toDataURL('image/png'));
+                };
+                img.onerror = () => {
+                    fetch(imageUrl)
+                        .then(res => res.blob())
+                        .then(blob => {
+                            const reader = new FileReader();
+                            reader.onload = () => resolve(reader.result);
+                            reader.readAsDataURL(blob);
+                        })
+                        .catch(reject);
+                };
+                img.src = imageUrl;
+            });
+        }
+
+        document.getElementById('upload-btn').addEventListener('click', function () {
+            imageUpload.click();
+        });
+
+        imageUpload.addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    uploadedImageData = e.target.result;
+                    uploadedImg.src = uploadedImageData;
+                    uploadedPreview.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        removeUploadBtn.addEventListener('click', function () {
+            uploadedImageData = null;
+            uploadedImg.src = '';
+            uploadedPreview.classList.add('hidden');
+            imageUpload.value = '';
+        });
+
+        btnGenerate.addEventListener('click', async function () {
+            const customPrompt = promptInput.value.trim();
+            if (!customPrompt) {
+                alert("ERROR: NO PROMPT DETECTED. TELL US WHAT THE DOG DOING.");
+                return;
+            }
+
+            placeholder.classList.add('hidden');
+            resultImg.classList.add('hidden');
+            btnDownload.classList.add('hidden');
+            loadingState.classList.remove('hidden');
+            btnGenerate.disabled = true;
+            btnGenerate.textContent = 'FORGING...';
+
+            try {
+                const characterBase64 = await convertImageToBase64(BASE_IMAGE_PATH);
+
+                const content = [
+                    { type: 'text', text: customPrompt },
+                    { type: 'image_url', image_url: { url: characterBase64 } }
+                ];
+
+                if (uploadedImageData) {
+                    content.push({ type: 'image_url', image_url: { url: uploadedImageData } });
+                }
+
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        model: 'google/gemini-2.5-flash-image',
+                        messages: [{
+                            role: 'user',
+                            content: content
+                        }]
+                    })
+                });
+
+                if (!response.ok) throw new Error('API Error');
+                const data = await response.json();
+
+                let imageUrl = null;
+
+                if (data.choices && data.choices[0] && data.choices[0].message) {
+                    const message = data.choices[0].message;
+
+                    if (message.images && message.images[0] && message.images[0].image_url) {
+                        imageUrl = message.images[0].image_url.url || message.images[0].image_url;
+                    }
+
+                    if (!imageUrl && message.content) {
+                        if (typeof message.content === 'string') {
+                            if (message.content.startsWith('http')) {
+                                imageUrl = message.content;
+                            }
+
+                            else if (message.content.includes('http')) {
+                                const urlMatch = message.content.match(/https?:\/\/[^\s]+/);
+                                if (urlMatch) imageUrl = urlMatch[0];
+                            }
+                        }
+
+                        else if (Array.isArray(message.content)) {
+                            const imageItem = message.content.find(item => item.type === 'image_url');
+                            if (imageItem && imageItem.image_url) {
+                                imageUrl = imageItem.image_url.url || imageItem.image_url;
+                            }
+                        }
+                    }
+                }
+
+                if (!imageUrl && data.data && data.data[0] && data.data[0].url) {
+                    imageUrl = data.data[0].url;
+                }
+
+                console.log('Extracted Image URL:', imageUrl);
+
+                if (imageUrl) {
+                    loadingState.classList.add('hidden');
+                    resultImg.src = imageUrl;
+                    resultImg.classList.remove('hidden');
+                    btnDownload.classList.remove('hidden');
+                } else {
+                    console.error('No image URL found in response:', data);
+                    throw new Error('No image returned from API');
+                }
+            } catch (error) {
+                console.error(error);
+                alert('FAILED! ' + error.message);
+                loadingState.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+            } finally {
+                btnGenerate.disabled = false;
+                btnGenerate.textContent = 'FORGE WARRIOR';
+            }
+        });
+
+        btnDownload.addEventListener('click', async function () {
+            const imageUrl = resultImg.src;
+            if (!imageUrl) return;
+
+            try {
+                const response = await fetch(imageUrl);
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.style.display = 'none';
+                a.href = url;
+                a.download = 'dog-warrior.png';
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+            } catch (err) {
+                const a = document.createElement('a');
+                a.href = imageUrl;
+                a.download = 'dog-warrior.png';
+                a.target = '_blank';
+                a.click();
+            }
+        });
+    </script>
+</body>
+
+</html>
